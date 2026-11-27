@@ -4,6 +4,8 @@ import { parseRichText } from '../data/parseRichText'
 import { useReveal } from '../hooks/useReveal'
 import { composeMessage, buildMailto, buildGmail, buildOutlook } from '../data/mailto'
 
+const MAX_MESSAGE_LEN = 500
+
 async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text)
@@ -14,34 +16,76 @@ async function copyText(text) {
 }
 
 export default function Contact({ lang }) {
-  const [draft, setDraft] = useState(null) // { subject, body } after submit
+  const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent' | 'fallback'
+  const [draft, setDraft] = useState(null)
+  const [messageLen, setMessageLen] = useState(0)
   const [copiedEmail, setCopiedEmail] = useState(false)
   const [copiedMsg, setCopiedMsg] = useState(false)
+  const formRef = useRef(null)
   const contentRef = useRef(null)
   const visible = useReveal(contentRef)
 
   const c = data.contact[lang]
   const to = data.contact.email
   const personal = data.personal
+  const web3Key = (import.meta.env.VITE_WEB3FORMS_KEY || data.contact.web3formsKey || '').trim()
 
-  const handleSubmit = (e) => {
-    e.preventDefault()
-    const form = new FormData(e.currentTarget)
-    const message = composeMessage({
-      name: String(form.get('name') || '').trim(),
-      email: String(form.get('email') || '').trim(),
-      message: String(form.get('message') || '').trim(),
-      lang,
-    })
-    setDraft(message)
-
-    // A real anchor click is more reliable than assigning window.location
+  const openMailtoFallback = (payload) => {
+    setDraft(payload)
+    setStatus('fallback')
     const a = document.createElement('a')
-    a.href = buildMailto(to, message)
+    a.href = buildMailto(to, payload)
     a.rel = 'noopener'
     document.body.appendChild(a)
     a.click()
     a.remove()
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    const form = new FormData(e.currentTarget)
+    const name = String(form.get('name') || '').trim()
+    const email = String(form.get('email') || '').trim()
+    const subjectInput = String(form.get('subject') || '').trim()
+    const messageText = String(form.get('message') || '').trim()
+
+    const payload = composeMessage({ name, email, message: messageText, lang })
+    if (subjectInput) {
+      payload.subject = `[Portfolio] ${subjectInput}`
+    }
+
+    if (!web3Key) {
+      openMailtoFallback(payload)
+      return
+    }
+
+    setStatus('sending')
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: web3Key,
+          name,
+          email,
+          subject: payload.subject,
+          message: messageText,
+          from_name: 'Portfolio Contact Form',
+        }),
+      })
+      const json = await res.json()
+      if (res.ok && json.success) {
+        setStatus('sent')
+        setDraft(null)
+        formRef.current?.reset()
+        setMessageLen(0)
+        setTimeout(() => setStatus('idle'), 4500)
+      } else {
+        openMailtoFallback(payload)
+      }
+    } catch {
+      openMailtoFallback(payload)
+    }
   }
 
   const handleCopyEmail = async () => {
@@ -59,6 +103,14 @@ export default function Contact({ lang }) {
     }
   }
 
+  const btnText = status === 'sending'
+    ? c.sendingButton
+    : status === 'sent'
+      ? c.sentWebButton
+      : status === 'fallback'
+        ? c.sentButton
+        : c.sendButton
+
   return (
     <section id="contact" className="section section-last">
       <div className="section-header">
@@ -69,7 +121,7 @@ export default function Contact({ lang }) {
       <div ref={contentRef} className={`reveal${visible ? ' visible' : ''}`}>
         <p className="contact-intro">{parseRichText(c.intro)}</p>
 
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <form className="contact-form" ref={formRef} onSubmit={handleSubmit}>
           <div className="form-row">
             <div className="form-group">
               <label htmlFor="contact-name">{lang === 'en' ? 'Name' : 'Nome'}</label>
@@ -81,16 +133,35 @@ export default function Contact({ lang }) {
             </div>
           </div>
           <div className="form-group">
-            <label htmlFor="contact-message">{lang === 'en' ? 'Message' : 'Mensagem'}</label>
-            <textarea id="contact-message" name="message" rows={5} placeholder={c.messagePlaceholder} required />
+            <label htmlFor="contact-subject">{c.subjectLabel}</label>
+            <input type="text" id="contact-subject" name="subject" placeholder={c.subjectPlaceholder} />
           </div>
-          <button type="submit" className={`btn-send${draft ? ' sent' : ''}`}>
-            <span>{draft ? c.sentButton : c.sendButton}</span>
-            <i className={`fas ${draft ? 'fa-check' : 'fa-arrow-right'}`} />
+          <div className="form-group">
+            <div className="label-row">
+              <label htmlFor="contact-message">{lang === 'en' ? 'Message' : 'Mensagem'}</label>
+              <span className="char-counter">{messageLen} / {MAX_MESSAGE_LEN}</span>
+            </div>
+            <textarea
+              id="contact-message"
+              name="message"
+              rows={5}
+              maxLength={MAX_MESSAGE_LEN}
+              placeholder={c.messagePlaceholder}
+              onChange={(e) => setMessageLen(e.target.value.length)}
+              required
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={status === 'sending'}
+            className={`btn-send${status === 'sent' || status === 'fallback' ? ' sent' : ''}`}
+          >
+            <span>{btnText}</span>
+            <i className={`fas ${status === 'sending' ? 'fa-spinner fa-spin' : status === 'sent' || status === 'fallback' ? 'fa-check' : 'fa-arrow-right'}`} />
           </button>
         </form>
 
-        {draft && (
+        {status === 'fallback' && draft && (
           <div className="mail-fallback" role="status">
             <p>{c.fallbackText}</p>
             <div className="mail-fallback-actions">

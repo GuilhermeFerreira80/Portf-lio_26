@@ -12,11 +12,13 @@
     },
     "en": {
       "role": "INFORMATICS ENGINEERING · CYBERSECURITY, NETWORKING & CLOUD",
+      "availability": "Open to Curricular Internship · 2026/27",
       "subtitle": "Focused on Defensive Cybersecurity, Enterprise Networking, Cloud Engineering & Systems Administration.",
       "footerText": "Designed & Built by"
     },
     "pt": {
       "role": "ENGENHARIA INFORMÁTICA · CIBERSEGURANÇA, REDES & CLOUD",
+      "availability": "Disponível para Estágio Curricular · 2026/27",
       "subtitle": "Focado em Cibersegurança Defensiva, Redes Empresariais, Cloud Engineering e Administração de Sistemas.",
       "footerText": "Desenhado e Construído por"
     }
@@ -218,7 +220,11 @@
           "Nextcloud",
           "Netdata"
         ],
-        "github": "https://github.com/GuilhermeFerreira80/GuilhermeFerreira80"
+        "github": "https://github.com/GuilhermeFerreira80/GuilhermeFerreira80",
+        "specs": [
+          { "label": "INGRESS", "value": "Zero-Trust CF Tunnel" },
+          { "label": "STACK", "value": "Docker · Portainer · Netdata" }
+        ]
       },
       {
         "icon": "fa-shield-halved",
@@ -235,7 +241,11 @@
           "Wireshark",
           "Network Security"
         ],
-        "github": "https://github.com/GuilhermeFerreira80/GNS3-IDS-Implementation"
+        "github": "https://github.com/GuilhermeFerreira80/GNS3-IDS-Implementation",
+        "specs": [
+          { "label": "DEPLOYMENT", "value": "Passive Out-of-Band" },
+          { "label": "SCENARIOS", "value": "Nmap · Hydra · hping3" }
+        ]
       },
       {
         "icon": "fa-network-wired",
@@ -282,7 +292,11 @@
           "Cloudflare DNS"
         ],
         "github": "https://github.com/GuilhermeFerreira80/Portf-lio_26",
-        "live": "https://www.guiferreira.xyz"
+        "live": "https://www.guiferreira.xyz",
+        "specs": [
+          { "label": "HOSTING", "value": "AWS S3 + CloudFront" },
+          { "label": "PIPELINE", "value": "GitHub Actions Auto-Purge" }
+        ]
       },
       {
         "icon": "fa-terminal",
@@ -361,7 +375,11 @@
           "Nextcloud",
           "Netdata"
         ],
-        "github": "https://github.com/GuilhermeFerreira80/GuilhermeFerreira80"
+        "github": "https://github.com/GuilhermeFerreira80/GuilhermeFerreira80",
+        "specs": [
+          { "label": "INGRESS", "value": "Zero-Trust CF Tunnel" },
+          { "label": "STACK", "value": "Docker · Portainer · Netdata" }
+        ]
       },
       {
         "icon": "fa-shield-halved",
@@ -378,7 +396,11 @@
           "Wireshark",
           "Segurança de Redes"
         ],
-        "github": "https://github.com/GuilhermeFerreira80/GNS3-IDS-Implementation"
+        "github": "https://github.com/GuilhermeFerreira80/GNS3-IDS-Implementation",
+        "specs": [
+          { "label": "MODO", "value": "Passivo Out-of-Band" },
+          { "label": "CENÁRIOS", "value": "Nmap · Hydra · hping3" }
+        ]
       },
       {
         "icon": "fa-network-wired",
@@ -425,7 +447,11 @@
           "Cloudflare DNS"
         ],
         "github": "https://github.com/GuilhermeFerreira80/Portf-lio_26",
-        "live": "https://www.guiferreira.xyz"
+        "live": "https://www.guiferreira.xyz",
+        "specs": [
+          { "label": "HOSTING", "value": "AWS S3 + CloudFront" },
+          { "label": "PIPELINE", "value": "GitHub Actions Auto-Purge" }
+        ]
       },
       {
         "icon": "fa-terminal",
@@ -687,13 +713,19 @@
   },
   "contact": {
     "email": "guistermen@gmail.com",
+    "web3formsKey": "",
     "en": {
       "intro": "Whether you want to <highlight>collaborate</highlight> on a project, discuss <highlight>cybersecurity, networking, or cloud infrastructure</highlight>, or just say hi — feel free to reach out!",
       "namePlaceholder": "John Doe",
       "emailPlaceholder": "john@example.com",
+      "subjectLabel": "Subject",
+      "subjectPlaceholder": "Curricular Internship / Project Inquiry",
       "messagePlaceholder": "Hey Guilherme, let's talk about...",
       "sendButton": "Send Message",
+      "sendingButton": "Sending...",
+      "sentWebButton": "Message Sent!",
       "sentButton": "Email app opened",
+      "errorText": "Could not send directly. You can use one of the options below:",
       "copyLabel": "Copy Email",
       "copiedLabel": "Copied!",
       "fallbackText": "Your email app should have opened with the message ready. Nothing happened? Send it another way:",
@@ -704,9 +736,14 @@
       "intro": "Seja para <highlight>colaborar</highlight> num projeto, trocar ideias sobre <highlight>cibersegurança, redes ou infraestrutura cloud</highlight>, ou simplesmente dizer olá — entra em contacto!",
       "namePlaceholder": "João Silva",
       "emailPlaceholder": "joao@exemplo.com",
+      "subjectLabel": "Assunto",
+      "subjectPlaceholder": "Estágio Curricular / Proposta de Projeto",
       "messagePlaceholder": "Olá Guilherme, queria falar sobre...",
       "sendButton": "Enviar Mensagem",
+      "sendingButton": "A enviar...",
+      "sentWebButton": "Mensagem Enviada!",
       "sentButton": "App de email aberta",
+      "errorText": "Não foi possível enviar diretamente. Usa uma das opções abaixo:",
       "copyLabel": "Copiar Email",
       "copiedLabel": "Copiado!",
       "fallbackText": "A tua app de email deve ter aberto com a mensagem pronta. Não aconteceu nada? Envia de outra forma:",

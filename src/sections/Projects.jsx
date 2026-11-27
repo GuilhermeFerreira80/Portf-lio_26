@@ -51,6 +51,17 @@ function ProjectCard({ project, delay }) {
       <div className="project-tags">
         {project.tags.map(tag => <span key={tag} className="tag">{tag}</span>)}
       </div>
+
+      {project.specs && project.specs.length > 0 && (
+        <div className="project-specs">
+          {project.specs.map((spec) => (
+            <div key={spec.label} className="project-spec">
+              <span className="spec-label">{spec.label}</span>
+              <span className="spec-value">{spec.value}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </article>
   )
 }

@@ -67,6 +67,18 @@ export default function LeftPanel({ activeSection, onNavClick, lang }) {
           </p>
         )}
 
+        {personal[lang].availability && (
+          <button
+            type="button"
+            className="availability-badge"
+            onClick={() => onNavClick('contact')}
+          >
+            <i className="fas fa-briefcase" aria-hidden="true" />
+            <span>{personal[lang].availability}</span>
+            <i className="fas fa-arrow-right availability-arrow" aria-hidden="true" />
+          </button>
+        )}
+
         <p className="subtitle">{personal[lang].subtitle}</p>
 
         <nav className="sidebar-nav" aria-label="Section navigation">

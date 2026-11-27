@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, useCallback } from 'react'
 import { flushSync } from 'react-dom'
 import LeftPanel from './components/LeftPanel'
 import MobileNav from './components/MobileNav'
+import CommandPalette from './components/CommandPalette'
 import About from './sections/About'
 import Projects from './sections/Projects'
 import Skills from './sections/Skills'
@@ -22,8 +23,21 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('about')
   const [lang, setLang] = useState(getInitialLang)
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark')
+  const [cmdOpen, setCmdOpen] = useState(false)
   const rightRef = useRef(null)
   const spotRef = useRef(null)
+
+  /* Ctrl+K / Cmd+K Command Palette shortcut */
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault()
+        setCmdOpen((v) => !v)
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
 
   /* Persist theme + language */
   useEffect(() => {
@@ -123,6 +137,15 @@ export default function App() {
       <MobileNav activeSection={activeSection} onNavClick={scrollToSection} lang={lang} />
 
       <div className="top-controls">
+        <button
+          className="ctrl-btn ctrl-cmdk"
+          onClick={() => setCmdOpen(true)}
+          aria-label="Open command palette"
+          title="Ctrl + K"
+        >
+          <i className="fas fa-magnifying-glass" aria-hidden="true" />
+          <kbd>Ctrl K</kbd>
+        </button>
         <button className="ctrl-btn" onClick={toggleLang} aria-label="Toggle language" title="EN / PT">
           {lang.toUpperCase()}
         </button>
@@ -135,6 +158,16 @@ export default function App() {
           <i className={`fas ${theme === 'dark' ? 'fa-sun' : 'fa-moon'}`} />
         </button>
       </div>
+
+      <CommandPalette
+        open={cmdOpen}
+        onClose={() => setCmdOpen(false)}
+        onNavClick={scrollToSection}
+        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+        onToggleLang={toggleLang}
+        lang={lang}
+        theme={theme}
+      />
 
       <div className="layout">
         <LeftPanel activeSection={activeSection} onNavClick={scrollToSection} lang={lang} />
