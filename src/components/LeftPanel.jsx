@@ -1,12 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
 import data from '../data/portfolioData.json'
-
-const NAV_LABELS = {
-  en: { about: 'About', projects: 'Projects', skills: 'Skills', contact: 'Contact', cv: 'Download CV' },
-  pt: { about: 'Sobre', projects: 'Projetos', skills: 'Competências', contact: 'Contacto', cv: 'Descarregar CV' },
-}
-
-const NAV_ITEMS = ['about', 'projects', 'skills', 'contact']
+import { NAV_ITEMS, NAV_LABELS } from '../data/nav'
 
 /*
  * Any PDF dropped in src/data/ is picked up automatically.

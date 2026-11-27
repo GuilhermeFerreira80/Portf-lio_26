@@ -138,6 +138,156 @@ body {
 .ctrl-icon i { transition: transform 0.5s var(--ease); }
 .ctrl-icon:hover i { transform: rotate(25deg); }
 
+/* ---------- MOBILE SANDWICH MENU ---------- */
+.mobile-menu-btn,
+.mobile-backdrop,
+.mobile-drawer {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    position: fixed;
+    top: 1.2rem;
+    left: 1.4rem;
+    z-index: 120;
+    display: inline-flex;
+    padding: 0;
+  }
+
+  .hamburger {
+    width: 15px;
+    height: 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .hamburger span {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background: var(--text-strong);
+    border-radius: 2px;
+    transition: transform var(--t), opacity var(--t);
+    transform-origin: center;
+  }
+  .mobile-menu-btn.open .hamburger span:nth-child(1) {
+    transform: translateY(4.75px) rotate(45deg);
+  }
+  .mobile-menu-btn.open .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+  .mobile-menu-btn.open .hamburger span:nth-child(3) {
+    transform: translateY(-4.75px) rotate(-45deg);
+  }
+
+  .mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 105;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--t);
+  }
+  .mobile-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .mobile-drawer {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 4.1rem;
+    left: 1.4rem;
+    right: 1.4rem;
+    z-index: 115;
+    padding: 1rem;
+    background: color-mix(in srgb, var(--surface) 94%, transparent);
+    border: 1px solid var(--border-hover);
+    border-radius: 14px;
+    backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    pointer-events: none;
+    transition: opacity var(--t), transform var(--t);
+  }
+  .mobile-drawer.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+
+  .mobile-drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.25rem 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 0.5rem;
+  }
+  .mobile-drawer-title {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-strong);
+  }
+  .mobile-drawer-sub {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  .mobile-drawer-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .mobile-nav-link {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.7rem 0.6rem;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: background var(--t), border-color var(--t), color var(--t);
+  }
+  .mobile-nav-link:hover,
+  .mobile-nav-link.active {
+    background: var(--surface-2);
+    border-color: var(--border);
+    color: var(--text-strong);
+  }
+  .mobile-nav-link.active .nav-index { color: var(--text-strong); }
+
+  .mobile-nav-label { flex: 1; }
+  .mobile-nav-arrow {
+    font-size: 0.7rem;
+    opacity: 0.45;
+    transition: transform var(--t), opacity var(--t);
+  }
+  .mobile-nav-link.active .mobile-nav-arrow,
+  .mobile-nav-link:hover .mobile-nav-arrow {
+    opacity: 1;
+    transform: translateX(2px);
+  }
+}
+
 /* ====================================================
    LAYOUT
    ==================================================== */
@@ -975,6 +1125,8 @@ b { color: var(--text-strong); font-weight: 600; }
   #root { height: auto; overflow: visible; }
   .layout { flex-direction: column; height: auto; }
   .left-panel { width: 100%; padding: 4.5rem 1.5rem 1.5rem; }
+  .sidebar-nav { display: none; }
+  .section { scroll-margin-top: 4.5rem; }
   .right-panel { height: auto; overflow: visible; padding: 1.5rem 1.5rem 3rem; }
   .form-row { grid-template-columns: 1fr; }
   .cred-row { flex-direction: column; gap: 0.35rem; }

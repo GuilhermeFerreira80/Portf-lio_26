@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, useCallback } from 'react'
 import { flushSync } from 'react-dom'
 import LeftPanel from './components/LeftPanel'
+import MobileNav from './components/MobileNav'
 import About from './sections/About'
 import Projects from './sections/Projects'
 import Skills from './sections/Skills'
@@ -118,6 +119,8 @@ export default function App() {
     <>
       <div className="bg-grid" aria-hidden="true" />
       <div className="spotlight" ref={spotRef} aria-hidden="true" />
+
+      <MobileNav activeSection={activeSection} onNavClick={scrollToSection} lang={lang} />
 
       <div className="top-controls">
         <button className="ctrl-btn" onClick={toggleLang} aria-label="Toggle language" title="EN / PT">
