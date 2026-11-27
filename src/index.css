@@ -21,6 +21,10 @@
   --spot:         rgba(255,255,255,0.045);
   --shadow:       0 12px 32px -12px rgba(0,0,0,0.7);
   --photo-opacity: 0.8;
+  --pv-blue:      #38bdf8;
+  --pv-green:     #34d399;
+  --pv-amber:     #fbbf24;
+  --pv-red:       #f87171;
   color-scheme: dark;
 }
 
@@ -39,6 +43,10 @@
   --spot:         rgba(0,0,0,0.035);
   --shadow:       0 12px 32px -14px rgba(0,0,0,0.18);
   --photo-opacity: 0.95;
+  --pv-blue:      #0284c7;
+  --pv-green:     #059669;
+  --pv-amber:     #d97706;
+  --pv-red:       #dc2626;
   color-scheme: light;
 }
 
@@ -356,14 +364,14 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--pv-green);
 }
 .status-dot::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--pv-green);
   animation: ping 2.4s var(--ease) infinite;
 }
 @keyframes ping {
@@ -809,6 +817,171 @@ b { color: var(--text-strong); font-weight: 600; }
 }
 
 .project-links { display: flex; gap: 0.25rem; }
+
+/* ---- Project Animated Previews ---- */
+.project-preview {
+  width: 100%;
+  margin-bottom: 0.95rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  overflow: hidden;
+  padding: 0.35rem 0.5rem;
+  transition: border-color var(--t), background var(--t);
+}
+.project-card:hover .project-preview {
+  border-color: var(--border-hover);
+}
+
+.preview-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 360 / 124;
+}
+
+.pv-line {
+  fill: none;
+  stroke: var(--border-hover);
+  stroke-width: 1.25;
+}
+.pv-dash {
+  stroke-dasharray: 4 4;
+  animation: pvDash 1.4s linear infinite;
+}
+@keyframes pvDash {
+  to { stroke-dashoffset: -16; }
+}
+
+.pv-box,
+.pv-node {
+  fill: var(--surface);
+  stroke: var(--border-hover);
+  stroke-width: 1.2;
+}
+.pv-box-strong {
+  stroke: var(--text-strong);
+}
+
+.pv-label {
+  fill: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.pv-sub {
+  fill: var(--text);
+  font-family: var(--font-mono);
+  font-size: 7px;
+  letter-spacing: 0.05em;
+}
+.pv-led {
+  fill: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  animation: pvBlink 2.2s steps(2, start) infinite;
+}
+@keyframes pvBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.pv-dot,
+.pv-taxi {
+  fill: var(--text-strong);
+}
+
+.pv-pulse {
+  fill: var(--text-strong);
+  animation: pvPulse 1.8s ease-in-out infinite;
+}
+.pv-delay-1 { animation-delay: 0.45s; }
+.pv-delay-2 { animation-delay: 0.9s; }
+.pv-delay-3 { animation-delay: 1.35s; }
+@keyframes pvPulse {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.pv-ring {
+  fill: none;
+  stroke: var(--text-strong);
+  stroke-width: 1;
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pvRing 2.4s ease-out infinite;
+}
+.pv-ring-outer {
+  animation-delay: 0.8s;
+}
+@keyframes pvRing {
+  0% { transform: scale(0.7); opacity: 0.7; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+.pv-ekg {
+  fill: none;
+  stroke: var(--text-strong);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 44;
+  animation: pvEkg 2.2s linear infinite;
+}
+@keyframes pvEkg {
+  0% { stroke-dashoffset: 44; }
+  100% { stroke-dashoffset: -44; }
+}
+
+.pv-bar {
+  fill: var(--text-strong);
+  opacity: 0.28;
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: pvBar 2.8s ease-in-out infinite;
+}
+.pv-bar-2 { animation-delay: 0.6s; opacity: 0.5; }
+.pv-bar-3 { animation-delay: 1.2s; opacity: 0.75; }
+@keyframes pvBar {
+  0%, 100% { transform: scaleX(0.45); opacity: 0.25; }
+  50% { transform: scaleX(1); opacity: 0.85; }
+}
+
+.pv-cell {
+  fill: var(--surface);
+  stroke: var(--border-hover);
+  stroke-width: 1;
+  animation: pvCellGreen 3.2s ease-in-out infinite;
+}
+.pv-cell-1 { animation-name: pvCellBlue; animation-delay: 0.8s; }
+.pv-cell-2 { animation-name: pvCellAmber; animation-delay: 1.6s; }
+.pv-cell-3 { animation-delay: 2.4s; }
+@keyframes pvCellGreen {
+  0%, 100% { fill: var(--surface); stroke: var(--border-hover); }
+  50% { fill: color-mix(in srgb, var(--pv-green) 28%, var(--surface)); stroke: var(--pv-green); }
+}
+@keyframes pvCellBlue {
+  0%, 100% { fill: var(--surface); stroke: var(--border-hover); }
+  50% { fill: color-mix(in srgb, var(--pv-blue) 28%, var(--surface)); stroke: var(--pv-blue); }
+}
+@keyframes pvCellAmber {
+  0%, 100% { fill: var(--surface); stroke: var(--border-hover); }
+  50% { fill: color-mix(in srgb, var(--pv-amber) 26%, var(--surface)); stroke: var(--pv-amber); }
+}
+
+.pv-stroke-blue  { stroke: var(--pv-blue); }
+.pv-stroke-green { stroke: var(--pv-green); }
+.pv-stroke-amber { stroke: var(--pv-amber); }
+.pv-stroke-red   { stroke: var(--pv-red); }
+
+.pv-fill-blue  { fill: var(--pv-blue); }
+.pv-fill-green { fill: var(--pv-green); }
+.pv-fill-amber { fill: var(--pv-amber); }
+.pv-fill-red   { fill: var(--pv-red); }
 
 .project-link {
   display: inline-flex;

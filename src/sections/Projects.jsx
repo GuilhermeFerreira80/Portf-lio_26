@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import data from '../data/portfolioData.json'
 import { useReveal } from '../hooks/useReveal'
+import ProjectPreview from '../components/ProjectPreview'
 
 const isLink = (url) => url && url !== '#'
 
@@ -33,6 +34,8 @@ function ProjectCard({ project, delay }) {
           )}
         </div>
       </div>
+
+      <ProjectPreview type={project.preview} />
 
       <h3 className="project-title">
         {primaryLink ? (

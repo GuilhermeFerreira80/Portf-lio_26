@@ -203,6 +203,7 @@
     "en": [
       {
         "icon": "fa-server",
+        "preview": "homelab",
         "category": "cloud",
         "featured": true,
         "badge": "Production Homelab",
@@ -221,6 +222,7 @@
       },
       {
         "icon": "fa-shield-halved",
+        "preview": "ids",
         "category": "security",
         "featured": true,
         "badge": "Cybersecurity",
@@ -237,6 +239,7 @@
       },
       {
         "icon": "fa-network-wired",
+        "preview": "routing",
         "category": "security",
         "title": "Data Forwarding & Routing Analysis",
         "desc": "Multi-sector enterprise network design and simulation in GNS3 featuring multi-area OSPF, EIGRP, RIPv2, native OSPFv3 (IPv6), Policy-Based Routing (PBR), switching convergence, and redundant WAN failover.",
@@ -251,6 +254,7 @@
       },
       {
         "icon": "fa-sitemap",
+        "preview": "cabling",
         "category": "security",
         "title": "Structured Cabling Architecture",
         "desc": "Mission-critical campus network and physical cabling infrastructure design featuring an OS2 optical fiber ring backbone, Cat.6A distribution, Wi-Fi 7 coverage, and Cisco Packet Tracer simulation.",
@@ -265,6 +269,7 @@
       },
       {
         "icon": "fa-cloud",
+        "preview": "cloud",
         "category": "cloud",
         "badge": "Cloud Resume Challenge",
         "title": "Serverless Cloud Portfolio & CI/CD",
@@ -281,6 +286,7 @@
       },
       {
         "icon": "fa-terminal",
+        "preview": "taxi",
         "category": "systems",
         "title": "Autonomous Taxi Management Platform",
         "desc": "Distributed autonomous taxi fleet management platform written in C for Linux/UNIX, utilizing multi-process architecture, POSIX threads, named/anonymous pipes, I/O multiplexing via select(), and POSIX signals.",
@@ -295,6 +301,7 @@
       },
       {
         "icon": "fa-desktop",
+        "preview": "signs",
         "category": "systems",
         "title": "Roadside Message Sign Manager",
         "desc": "Distributed variable-message sign management system in C/C++ leveraging the Win32 API, named pipes, shared memory, mutex/event synchronization, and a double-buffered GDI graphical interface.",
@@ -309,6 +316,7 @@
       },
       {
         "icon": "fa-database",
+        "preview": "dhcp",
         "category": "systems",
         "title": "DHCP Management Database",
         "desc": "Conceptual and physical relational database system modeled in Oracle SQL Developer for centralized management, auditing, and real-time tracking of DHCP subnets, IP pools, leases, and reservations.",
@@ -322,6 +330,7 @@
       },
       {
         "icon": "fa-cubes",
+        "preview": "garden",
         "category": "systems",
         "title": "Garden Simulator Engine",
         "desc": "Turn-based virtual garden simulation engine in C++14 featuring a dynamic 2D grid, polymorphic plant and tool hierarchies, Command pattern with Factory Method, and deep-copy state snapshots.",
@@ -337,6 +346,7 @@
     "pt": [
       {
         "icon": "fa-server",
+        "preview": "homelab",
         "category": "cloud",
         "featured": true,
         "badge": "Homelab em Produção",
@@ -355,6 +365,7 @@
       },
       {
         "icon": "fa-shield-halved",
+        "preview": "ids",
         "category": "security",
         "featured": true,
         "badge": "Cibersegurança",
@@ -371,6 +382,7 @@
       },
       {
         "icon": "fa-network-wired",
+        "preview": "routing",
         "category": "security",
         "title": "Análise de Encaminhamento & Routing",
         "desc": "Desenho e simulação de rede empresarial multissetorial em GNS3 com OSPF multi-área, EIGRP, RIPv2, OSPFv3 nativo (IPv6), Policy-Based Routing (PBR), convergência de switching e failover redundante de WAN.",
@@ -385,6 +397,7 @@
       },
       {
         "icon": "fa-sitemap",
+        "preview": "cabling",
         "category": "security",
         "title": "Arquitetura de Cablagem Estruturada",
         "desc": "Projeto de infraestrutura de cablagem estruturada e rede hierárquica para um campus crítico, com backbone em anel de fibra ótica OS2, distribuição Cat.6A, cobertura Wi-Fi 7 e simulação em Cisco Packet Tracer.",
@@ -399,6 +412,7 @@
       },
       {
         "icon": "fa-cloud",
+        "preview": "cloud",
         "category": "cloud",
         "badge": "Cloud Resume Challenge",
         "title": "Portfólio Cloud Serverless & CI/CD",
@@ -415,6 +429,7 @@
       },
       {
         "icon": "fa-terminal",
+        "preview": "taxi",
         "category": "systems",
         "title": "Plataforma de Gestão de Táxis Autónomos",
         "desc": "Plataforma distribuída de gestão de frotas de táxis em C para Linux/UNIX, com arquitetura multiprocesso, POSIX threads, named/anonymous pipes, multiplexagem de I/O via select() e tratamento de sinais POSIX.",
@@ -429,6 +444,7 @@
       },
       {
         "icon": "fa-desktop",
+        "preview": "signs",
         "category": "systems",
         "title": "Gestor de Painéis de Mensagem Variável",
         "desc": "Sistema distribuído de gestão de painéis rodoviários em C/C++ com recurso à Win32 API, named pipes, memória partilhada, sincronização por mutex/eventos e interface gráfica GDI com double-buffering.",
@@ -443,6 +459,7 @@
       },
       {
         "icon": "fa-database",
+        "preview": "dhcp",
         "category": "systems",
         "title": "Base de Dados de Gestão DHCP",
         "desc": "Desenho conceptual e físico de base de dados relacional em Oracle SQL Developer para gestão centralizada, auditoria e monitorização em tempo real de sub-redes DHCP, pools de IP, leases e reservas.",
@@ -456,6 +473,7 @@
       },
       {
         "icon": "fa-cubes",
+        "preview": "garden",
         "category": "systems",
         "title": "Motor de Simulação Garden Simulator",
         "desc": "Motor de simulação por turnos em C++14 com grelha 2D dinâmica, hierarquias polimórficas de plantas e ferramentas, padrões Command e Factory Method, e cópias profundas de estado (snapshots).",
